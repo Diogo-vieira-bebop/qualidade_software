@@ -1,0 +1,2515 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Vieira Modas - Catálogo</title>
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        body {
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            background: #f5f5f5;
+
+            color: #111;
+
+        }
+
+
+        /* =================================
+           CABEÇALHO
+        ================================= */
+
+        .cabecalho {
+
+            height: 80px;
+
+            background: #111;
+
+            color: white;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 7%;
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 1000;
+
+        }
+
+
+        .logo {
+
+            text-align: center;
+
+        }
+
+
+        .logo h1 {
+
+            font-size: 25px;
+
+            letter-spacing: 4px;
+
+        }
+
+
+        .logo span {
+
+            display: block;
+
+            font-size: 9px;
+
+            letter-spacing: 5px;
+
+            margin-top: 3px;
+
+        }
+
+
+        nav {
+
+            display: flex;
+
+            gap: 35px;
+
+        }
+
+
+        nav a {
+
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 14px;
+
+            transition: 0.2s;
+
+        }
+
+
+        nav a:hover {
+
+            color: #aaa;
+
+        }
+
+
+        .acoes {
+
+            display: flex;
+
+            gap: 10px;
+
+        }
+
+
+        .acoes button {
+
+            width: 42px;
+
+            height: 42px;
+
+            border: none;
+
+            border-radius: 50%;
+
+            background: #222;
+
+            color: white;
+
+            cursor: pointer;
+
+            position: relative;
+
+            font-size: 17px;
+
+        }
+
+
+        #contadorCarrinho {
+
+            position: absolute;
+
+            top: -4px;
+
+            right: -4px;
+
+            width: 18px;
+
+            height: 18px;
+
+            border-radius: 50%;
+
+            background: white;
+
+            color: black;
+
+            font-size: 11px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+        }
+
+
+
+        /* =================================
+           BANNER
+        ================================= */
+
+        .banner {
+
+            min-height: 570px;
+
+            background: #111;
+
+            color: white;
+
+            position: relative;
+
+            display: flex;
+
+            align-items: center;
+
+            padding: 70px 10%;
+
+            overflow: hidden;
+
+        }
+
+
+        .banner-conteudo {
+
+            max-width: 620px;
+
+            z-index: 2;
+
+        }
+
+
+        .banner-conteudo > p {
+
+            color: #aaa;
+
+            letter-spacing: 5px;
+
+            font-size: 12px;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .banner-conteudo h2 {
+
+            font-size: 65px;
+
+            line-height: 1;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .banner-conteudo span {
+
+            display: block;
+
+            max-width: 500px;
+
+            color: #aaa;
+
+            line-height: 1.6;
+
+            margin-bottom: 30px;
+
+        }
+
+
+        .botao-banner {
+
+            display: inline-block;
+
+            padding: 15px 28px;
+
+            background: white;
+
+            color: #111;
+
+            text-decoration: none;
+
+            font-weight: bold;
+
+            border-radius: 5px;
+
+            transition: 0.2s;
+
+        }
+
+
+        .botao-banner:hover {
+
+            background: #ddd;
+
+            transform: translateY(-2px);
+
+        }
+
+
+        .banner-texto-fundo {
+
+            position: absolute;
+
+            right: -70px;
+
+            font-size: 200px;
+
+            font-weight: bold;
+
+            color: rgba(255,255,255,0.025);
+
+            transform: rotate(-90deg);
+
+            letter-spacing: 15px;
+
+        }
+
+
+
+        /* =================================
+           CATEGORIAS
+        ================================= */
+
+        .categorias {
+
+            max-width: 1200px;
+
+            margin: auto;
+
+            padding: 45px 20px;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 15px;
+
+        }
+
+
+        .categoria {
+
+            background: white;
+
+            padding: 25px;
+
+            border: 1px solid #eee;
+
+            border-radius: 8px;
+
+            transition: 0.2s;
+
+        }
+
+
+        .categoria:hover {
+
+            transform: translateY(-5px);
+
+            box-shadow:
+                0 10px 25px
+                rgba(0,0,0,0.08);
+
+        }
+
+
+        .categoria span {
+
+            font-size: 28px;
+
+        }
+
+
+        .categoria h3 {
+
+            margin-top: 15px;
+
+            margin-bottom: 6px;
+
+        }
+
+
+        .categoria p {
+
+            color: #888;
+
+            font-size: 13px;
+
+        }
+
+
+
+        /* =================================
+           DESTAQUES
+        ================================= */
+
+        .destaques {
+
+            max-width: 1200px;
+
+            margin: auto;
+
+            padding:
+                40px 20px 90px;
+
+        }
+
+
+        .titulo-secao {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: end;
+
+            margin-bottom: 30px;
+
+        }
+
+
+        .titulo-secao p {
+
+            color: #888;
+
+            letter-spacing: 3px;
+
+            font-size: 11px;
+
+            margin-bottom: 7px;
+
+        }
+
+
+        .titulo-secao h2 {
+
+            font-size: 38px;
+
+        }
+
+
+        #filtro {
+
+            background: white;
+
+            border: 1px solid #ddd;
+
+            border-radius: 5px;
+
+            padding: 12px 18px;
+
+            outline: none;
+
+        }
+
+
+
+        /* =================================
+           PRODUTOS
+        ================================= */
+
+        .produtos {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, minmax(0, 1fr));
+
+            gap: 24px;
+
+        }
+
+
+        .produto {
+
+            background: white;
+
+            border-radius: 14px;
+
+            overflow: hidden;
+
+            transition: 0.25s;
+
+            border: 1px solid #ececec;
+
+            box-shadow: 0 5px 18px rgba(0,0,0,0.04);
+
+        }
+
+
+        .produto:hover {
+
+            transform: translateY(-6px);
+
+            box-shadow:
+                0 15px 30px
+                rgba(0,0,0,0.10);
+
+        }
+
+
+        .imagem-produto {
+
+            height: 370px;
+
+            background: #eaeaea;
+
+            position: relative;
+
+            overflow: hidden;
+
+        }
+
+
+        .imagem-produto img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+            transition: 0.4s;
+
+        }
+
+
+        .produto:hover
+        .imagem-produto img {
+
+            transform: scale(1.05);
+
+        }
+
+
+        .etiqueta {
+
+            position: absolute;
+
+            top: 15px;
+
+            left: 15px;
+
+            z-index: 2;
+
+            background: #111;
+
+            color: white;
+
+            padding: 7px 10px;
+
+            font-size: 9px;
+
+            letter-spacing: 1px;
+
+            font-weight: bold;
+
+        }
+
+
+        .informacoes {
+
+            padding: 22px;
+
+        }
+
+
+        .categoria-produto {
+
+            font-size: 10px;
+
+            color: #999;
+
+            letter-spacing: 2px;
+
+        }
+
+
+        .informacoes h3 {
+
+            font-size: 18px;
+
+            margin: 8px 0;
+
+            min-height: 42px;
+
+            line-height: 1.3;
+
+        }
+
+
+        .estrelas {
+
+            font-size: 12px;
+
+            letter-spacing: 2px;
+
+            margin: 10px 0;
+
+        }
+
+
+        .preco {
+
+            font-size: 21px;
+
+            font-weight: bold;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        /* =================================
+           TAMANHOS
+        ================================= */
+
+        .tamanhos {
+
+            display: flex;
+
+            gap: 6px;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .tamanhos span {
+
+            width: 36px;
+
+            height: 34px;
+
+            border: 1px solid #ddd;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 11px;
+
+            cursor: pointer;
+
+        }
+
+
+        .tamanhos span:hover,
+        .tamanhos span.selecionado {
+
+            background: #111;
+
+            color: white;
+
+            border-color: #111;
+
+        }
+
+
+        /* =================================
+           BOTÃO ADICIONAR
+        ================================= */
+
+        .adicionar {
+
+            width: 100%;
+
+            height: 43px;
+
+            border: none;
+
+            border-radius: 5px;
+
+            background: #111;
+
+            color: white;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+
+        }
+
+
+        .adicionar:hover {
+
+            background: #333;
+
+        }
+
+
+
+        /* =================================
+           SOBRE
+        ================================= */
+
+        .sobre {
+
+            background: #111;
+
+            color: white;
+
+            padding: 80px 10%;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            gap: 60px;
+
+        }
+
+
+        .sobre > div {
+
+            max-width: 500px;
+
+        }
+
+
+        .sobre > div > p {
+
+            color: #aaa;
+
+            font-size: 11px;
+
+            letter-spacing: 4px;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .sobre h2 {
+
+            font-size: 40px;
+
+            line-height: 1.1;
+
+        }
+
+
+        .texto-sobre {
+
+            max-width: 450px;
+
+            color: #aaa;
+
+            line-height: 1.7;
+
+        }
+
+
+
+        /* =================================
+           RODAPÉ
+        ================================= */
+
+        footer {
+
+            background: #080808;
+
+            color: white;
+
+            text-align: center;
+
+            padding: 45px 20px;
+
+        }
+
+
+        .logo-footer {
+
+            font-size: 20px;
+
+            font-weight: bold;
+
+            letter-spacing: 4px;
+
+        }
+
+
+        .logo-footer span {
+
+            display: block;
+
+            font-size: 8px;
+
+            letter-spacing: 5px;
+
+            margin-top: 4px;
+
+        }
+
+
+        footer > p {
+
+            color: #777;
+
+            margin: 15px 0 30px;
+
+        }
+
+
+        .copyright {
+
+            border-top: 1px solid #292929;
+
+            padding-top: 20px;
+
+            color: #555;
+
+            font-size: 12px;
+
+        }
+
+
+
+        /* =================================
+           POPUP
+        ================================= */
+
+        .popup {
+
+            position: fixed;
+
+            inset: 0;
+
+            background:
+                rgba(0,0,0,0.75);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            z-index: 9999;
+
+            opacity: 0;
+
+            visibility: hidden;
+
+            transition: 0.3s;
+
+        }
+
+
+        .popup.ativo {
+
+            opacity: 1;
+
+            visibility: visible;
+
+        }
+
+
+        .popup-conteudo {
+
+            width: 90%;
+
+            max-width: 450px;
+
+            background: white;
+
+            padding: 45px 35px;
+
+            border-radius: 10px;
+
+            text-align: center;
+
+            position: relative;
+
+            transform: translateY(20px);
+
+            transition: 0.3s;
+
+        }
+
+
+        .popup.ativo
+        .popup-conteudo {
+
+            transform: translateY(0);
+
+        }
+
+
+        .fechar-popup {
+
+            position: absolute;
+
+            top: 12px;
+
+            right: 15px;
+
+            border: none;
+
+            background: transparent;
+
+            font-size: 28px;
+
+            cursor: pointer;
+
+            color: #555;
+
+        }
+
+
+        .icone-popup {
+
+            width: 65px;
+
+            height: 65px;
+
+            margin: 0 auto 20px;
+
+            border-radius: 50%;
+
+            background: #111;
+
+            color: white;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 30px;
+
+            font-weight: bold;
+
+        }
+
+
+        .popup-conteudo h2 {
+
+            font-size: 25px;
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .popup-conteudo p {
+
+            color: #777;
+
+            line-height: 1.5;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .botao-popup {
+
+            width: 100%;
+
+            padding: 13px;
+
+            border: none;
+
+            border-radius: 5px;
+
+            background: #111;
+
+            color: white;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+        }
+
+
+        .botao-popup:hover {
+
+            background: #333;
+
+        }
+
+
+
+        /* =================================
+           CARRINHO
+        ================================= */
+
+        .carrinho {
+
+            position: fixed;
+
+            top: 0;
+
+            right: -400px;
+
+            width: 380px;
+
+            max-width: 90%;
+
+            height: 100vh;
+
+            background: white;
+
+            z-index: 10001;
+
+            padding: 30px;
+
+            transition: 0.3s;
+
+            box-shadow:
+                -10px 0 30px
+                rgba(0,0,0,0.15);
+
+        }
+
+
+        .carrinho.aberto {
+
+            right: 0;
+
+        }
+
+
+        .carrinho-topo {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding-bottom: 20px;
+
+            border-bottom: 1px solid #ddd;
+
+        }
+
+
+        .carrinho-topo button {
+
+            border: none;
+
+            background: transparent;
+
+            font-size: 25px;
+
+            cursor: pointer;
+
+        }
+
+
+        .carrinho-conteudo {
+
+            padding-top: 20px;
+
+            padding-bottom: 150px;
+
+            color: #777;
+
+            height: calc(100vh - 80px);
+
+            overflow-y: auto;
+
+        }
+
+
+        .carrinho-item {
+
+            display: grid;
+
+            grid-template-columns: 62px 1fr auto;
+
+            gap: 12px;
+
+            align-items: start;
+
+            padding: 12px 0;
+
+            border-bottom: 1px solid #eee;
+
+        }
+
+
+        .carrinho-item img {
+
+            width: 62px;
+
+            height: 62px;
+
+            object-fit: cover;
+
+            border-radius: 8px;
+
+            background: #f1f1f1;
+
+        }
+
+
+        .item-info h4 {
+
+            color: #111;
+
+            font-size: 13px;
+
+            line-height: 1.3;
+
+            margin-bottom: 5px;
+
+        }
+
+
+        .item-info small {
+
+            display: block;
+
+            color: #888;
+
+            font-size: 11px;
+
+            margin-bottom: 7px;
+
+        }
+
+
+        .item-preco {
+
+            color: #111;
+
+            font-size: 13px;
+
+            font-weight: bold;
+
+        }
+
+
+        .quantidade-controle {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            margin-top: 8px;
+
+        }
+
+
+        .quantidade-controle button {
+
+            width: 25px;
+
+            height: 25px;
+
+            border: 1px solid #ddd;
+
+            background: white;
+
+            border-radius: 5px;
+
+            cursor: pointer;
+
+            font-weight: bold;
+
+        }
+
+
+        .remover-item {
+
+            border: none;
+
+            background: transparent;
+
+            color: #999;
+
+            cursor: pointer;
+
+            font-size: 20px;
+
+            line-height: 1;
+
+        }
+
+
+        .carrinho-vazio {
+
+            text-align: center;
+
+            color: #888;
+
+            padding: 50px 10px;
+
+        }
+
+
+        .carrinho-resumo {
+
+            position: absolute;
+
+            left: 30px;
+
+            right: 30px;
+
+            bottom: 88px;
+
+            background: white;
+
+            padding-top: 15px;
+
+            border-top: 1px solid #ddd;
+
+        }
+
+
+        .linha-total {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            color: #111;
+
+            font-size: 18px;
+
+            font-weight: bold;
+
+        }
+
+
+        .finalizar {
+
+            position: absolute;
+
+            bottom: 25px;
+
+            left: 30px;
+
+            width: calc(100% - 60px);
+
+            height: 48px;
+
+            border: none;
+
+            background: #111;
+
+            color: white;
+
+            border-radius: 6px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+
+        }
+
+
+        .finalizar:hover {
+
+            background: #333;
+
+        }
+
+
+        .fundo-carrinho {
+
+            position: fixed;
+
+            inset: 0;
+
+            background: rgba(0,0,0,0.5);
+
+            z-index: 10000;
+
+            opacity: 0;
+
+            visibility: hidden;
+
+        }
+
+
+        .fundo-carrinho.ativo {
+
+            opacity: 1;
+
+            visibility: visible;
+
+        }
+
+
+
+        /* =================================
+           RESPONSIVIDADE
+        ================================= */
+
+        @media (max-width: 950px) {
+
+            nav {
+
+                display: none;
+
+            }
+
+
+            .produtos {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+            }
+
+
+            .categorias {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .banner {
+
+                padding: 60px 30px;
+
+            }
+
+
+            .banner-conteudo h2 {
+
+                font-size: 42px;
+
+            }
+
+
+            .banner-texto-fundo {
+
+                display: none;
+
+            }
+
+
+            .categorias {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .produtos {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .titulo-secao {
+
+                flex-direction: column;
+
+                align-items: flex-start;
+
+                gap: 20px;
+
+            }
+
+
+            .sobre {
+
+                flex-direction: column;
+
+                padding: 60px 30px;
+
+            }
+
+
+            .sobre h2 {
+
+                font-size: 32px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =================================
+         CABEÇALHO
+    ================================= -->
+
+    <header class="cabecalho">
+
+
+        <div class="logo">
+
+            <h1>VIEIRA</h1>
+
+            <span>MODAS</span>
+
+        </div>
+
+
+        <nav>
+
+            <a href="#inicio">
+                Início
+            </a>
+
+            <a href="#destaques">
+                Destaques
+            </a>
+
+            <a href="#sobre">
+                Sobre nós
+            </a>
+
+        </nav>
+
+
+        <div class="acoes">
+
+            <button
+                onclick="abrirCarrinho()"
+                aria-label="Carrinho"
+            >
+
+                🛒
+
+                <span id="contadorCarrinho">
+                    0
+                </span>
+
+            </button>
+
+
+            <button
+                aria-label="Perfil"
+            >
+
+                👤
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =================================
+         BANNER
+    ================================= -->
+
+    <section
+        class="banner"
+        id="inicio"
+    >
+
+
+        <div class="banner-conteudo">
+
+            <p>
+                VIEIRA MODAS
+            </p>
+
+
+            <h2>
+
+                ESTILO PARA
+                <br>
+                QUEM NÃO PARA.
+
+            </h2>
+
+
+            <span>
+
+                Roupas esportivas para acompanhar
+                seu ritmo dentro e fora das quadras.
+
+            </span>
+
+
+            <a
+                href="#destaques"
+                class="botao-banner"
+            >
+
+                VER COLEÇÃO
+
+            </a>
+
+        </div>
+
+
+        <div class="banner-texto-fundo">
+
+            SPORT
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================
+         CATEGORIAS
+    ================================= -->
+
+    <section class="categorias">
+
+
+        <div class="categoria">
+
+            <span>⚽</span>
+
+            <h3>
+                Futebol
+            </h3>
+
+            <p>
+                Camisas e conjuntos
+            </p>
+
+        </div>
+
+
+        <div class="categoria">
+
+            <span>🏃</span>
+
+            <h3>
+                Corrida
+            </h3>
+
+            <p>
+                Leveza e desempenho
+            </p>
+
+        </div>
+
+
+        <div class="categoria">
+
+            <span>🏋️</span>
+
+            <h3>
+                Academia
+            </h3>
+
+            <p>
+                Conforto para treinar
+            </p>
+
+        </div>
+
+
+        <div class="categoria">
+
+            <span>🔥</span>
+
+            <h3>
+                Street Sport
+            </h3>
+
+            <p>
+                Estilo para o dia a dia
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================
+         DESTAQUES
+    ================================= -->
+
+    <section
+        class="destaques"
+        id="destaques"
+    >
+
+
+        <div class="titulo-secao">
+
+            <div>
+
+                <p>
+                    COLEÇÃO 2026
+                </p>
+
+                <h2>
+                    Destaques
+                </h2>
+
+            </div>
+
+
+            <select id="filtro">
+
+                <option value="todos">
+                    Todos
+                </option>
+
+                <option value="camisas">
+                    Camisas
+                </option>
+
+                <option value="shorts">
+                    Shorts
+                </option>
+
+                <option value="conjuntos">
+                    Conjuntos
+                </option>
+
+            </select>
+
+        </div>
+
+
+
+        <div
+            class="produtos"
+            id="produtos"
+        >
+
+
+            <!-- PRODUTO 1 -->
+
+            <article
+                class="produto"
+                data-categoria="camisas"
+            >
+
+                <div class="imagem-produto">
+
+                    <span class="etiqueta">
+                        DESTAQUE
+                    </span>
+
+                    <img
+                        src="vieirawhite.png"
+                        alt="Camisa Vieira Performance"
+                    >
+
+                </div>
+
+
+                <div class="informacoes">
+
+                    <span class="categoria-produto">
+                        CAMISA
+                    </span>
+
+                    <h3>
+                        Camisa Vieira Performance
+                    </h3>
+
+                    <div class="estrelas">
+                        ★★★★★
+                    </div>
+
+                    <p class="preco">
+                        R$ 129,90
+                    </p>
+
+
+                    <div class="tamanhos">
+
+                        <span>P</span>
+                        <span>M</span>
+                        <span>G</span>
+                        <span>GG</span>
+
+                    </div>
+
+
+                    <button
+                        class="adicionar"
+                        onclick="adicionarCarrinho(this)"
+                    >
+
+                        Adicionar ao carrinho
+
+                    </button>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- PRODUTO 2 -->
+
+            <article
+                class="produto"
+                data-categoria="camisas"
+            >
+
+                <div class="imagem-produto">
+
+                    <span class="etiqueta">
+                        NOVO
+                    </span>
+
+                    <img
+                        src="vieirablakc.png"
+                        alt="Camisa Vieira Sport"
+                    >
+
+                </div>
+
+
+                <div class="informacoes">
+
+                    <span class="categoria-produto">
+                        CAMISA
+                    </span>
+
+                    <h3>
+                        Vieira Sport Black
+                    </h3>
+
+                    <div class="estrelas">
+                        ★★★★★
+                    </div>
+
+                    <p class="preco">
+                        R$ 119,90
+                    </p>
+
+
+                    <div class="tamanhos">
+
+                        <span>P</span>
+                        <span>M</span>
+                        <span>G</span>
+                        <span>GG</span>
+
+                    </div>
+
+
+                    <button
+                        class="adicionar"
+                        onclick="adicionarCarrinho(this)"
+                    >
+
+                        Adicionar ao carrinho
+
+                    </button>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- PRODUTO 3 -->
+
+            <article
+                class="produto"
+                data-categoria="shorts"
+            >
+
+                <div class="imagem-produto">
+
+                    <span class="etiqueta">
+                        OFERTA
+                    </span>
+
+                    <img
+                        src="shorts.png"
+                        alt="Short Vieira Sport"
+                    >
+
+                </div>
+
+
+                <div class="informacoes">
+
+                    <span class="categoria-produto">
+                        SHORTS
+                    </span>
+
+                    <h3>
+                        Shorts Vieira Sport
+                    </h3>
+
+                    <div class="estrelas">
+                        ★★★★★
+                    </div>
+
+                    <p class="preco">
+                        R$ 89,90
+                    </p>
+
+
+                    <div class="tamanhos">
+
+                        <span>P</span>
+                        <span>M</span>
+                        <span>G</span>
+                        <span>GG</span>
+
+                    </div>
+
+
+                    <button
+                        class="adicionar"
+                        onclick="adicionarCarrinho(this)"
+                    >
+
+                        Adicionar ao carrinho
+
+                    </button>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- PRODUTO 4 -->
+
+            <article
+                class="produto"
+                data-categoria="conjuntos"
+            >
+
+                <div class="imagem-produto">
+
+                    <span class="etiqueta">
+                        NOVO
+                    </span>
+
+                    <img
+                        src="cojunto.png"
+                        alt="Conjunto Vieira Sport"
+                    >
+
+                </div>
+
+
+                <div class="informacoes">
+
+                    <span class="categoria-produto">
+                        CONJUNTO
+                    </span>
+
+                    <h3>
+                        Conjunto Vieira Sport
+                    </h3>
+
+                    <div class="estrelas">
+                        ★★★★★
+                    </div>
+
+                    <p class="preco">
+                        R$ 199,90
+                    </p>
+
+
+                    <div class="tamanhos">
+
+                        <span>P</span>
+                        <span>M</span>
+                        <span>G</span>
+                        <span>GG</span>
+
+                    </div>
+
+
+                     <button
+                        class="adicionar"
+                        onclick="adicionarCarrinho(this)"
+                    >
+
+                        Adicionar ao carrinho
+
+                    </button> 
+                </div> 
+
+            </article>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================
+         SOBRE
+    ================================= -->
+
+    <section
+        class="sobre"
+        id="sobre"
+    >
+
+
+        <div>
+
+            <p>
+                VIEIRA MODAS
+            </p>
+
+            <h2>
+
+                MAIS QUE ROUPA.
+                <br>
+                UM ESTILO DE VIDA.
+
+            </h2>
+
+        </div>
+
+
+        <p class="texto-sobre">
+
+            A Vieira Modas nasceu para unir
+            esporte, conforto e estilo em uma
+            única identidade.
+
+            <br><br>
+
+            Criamos peças para quem está sempre
+            em movimento e não abre mão de
+            personalidade.
+
+        </p>
+
+    </section>
+
+
+
+    <!-- =================================
+         RODAPÉ
+    ================================= -->
+
+    <footer>
+
+        <div class="logo-footer">
+
+            VIEIRA
+
+            <span>
+                MODAS
+            </span>
+
+        </div>
+
+
+        <p>
+            Estilo, personalidade e movimento.
+        </p>
+
+
+        <div class="copyright">
+
+            © 2026 Vieira Modas.
+            Todos os direitos reservados.
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- =================================
+         POPUP DE BOAS-VINDAS
+    ================================= -->
+
+    <div
+        class="popup"
+        id="popupBoasVindas"
+    >
+
+
+        <div class="popup-conteudo">
+
+
+            <button
+                class="fechar-popup"
+                onclick="fecharPopup()"
+            >
+
+                ×
+
+            </button>
+
+
+            <div class="icone-popup">
+
+                ✓
+
+            </div>
+
+
+            <h2>
+
+                Bem-vindo à
+                Vieira Modas!
+
+            </h2>
+
+
+            <p id="mensagemBoasVindas">
+
+                Seja bem-vindo à nossa loja.
+
+            </p>
+
+
+            <button
+                class="botao-popup"
+                onclick="fecharPopup()"
+            >
+
+                Começar a comprar
+
+            </button>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =================================
+         CARRINHO
+    ================================= -->
+
+    <div
+        class="carrinho"
+        id="carrinho"
+    >
+
+
+        <div class="carrinho-topo">
+
+            <h2>
+                Seu carrinho
+            </h2>
+
+
+            <button
+                onclick="fecharCarrinho()"
+            >
+
+                ×
+
+            </button>
+
+        </div>
+
+
+        <div class="carrinho-conteudo">
+
+            <div id="itensCarrinho"></div>
+
+            <p
+                id="carrinhoVazio"
+                class="carrinho-vazio"
+            >
+                Seu carrinho está vazio.
+            </p>
+
+        </div>
+
+
+        <div class="carrinho-resumo">
+
+            <div class="linha-total">
+                <span>Total</span>
+                <span id="totalCarrinho">R$ 0,00</span>
+            </div>
+
+        </div>
+
+
+        <button
+            class="finalizar"
+            onclick="finalizarCompra()"
+        >
+            Finalizar compra
+        </button>
+
+    </div>
+
+
+    <div
+        class="fundo-carrinho"
+        id="fundoCarrinho"
+        onclick="fecharCarrinho()"
+    ></div>
+
+
+
+    <!-- =================================
+         JAVASCRIPT
+    ================================= -->
+
+    <script>
+
+
+        /* =================================
+           POPUP DE BOAS-VINDAS
+        ================================= */
+
+        const popup =
+            document.getElementById(
+                "popupBoasVindas"
+            );
+
+
+        const mensagem =
+            document.getElementById(
+                "mensagemBoasVindas"
+            );
+
+
+        window.addEventListener(
+            "load",
+            function() {
+
+
+                const nome =
+                    localStorage.getItem(
+                        "nomeUsuario"
+                    );
+
+
+                if (nome) {
+
+                    mensagem.textContent =
+                        "Olá, " +
+                        nome +
+                        "! É um prazer ter você na Vieira Modas.";
+
+                    popup.classList.add(
+                        "ativo"
+                    );
+
+                }
+
+            }
+        );
+
+
+        function fecharPopup() {
+
+            popup.classList.remove(
+                "ativo"
+            );
+
+        }
+
+
+
+        /* =================================
+           CARRINHO
+        ================================= */
+
+        let carrinho = JSON.parse(
+            localStorage.getItem("carrinhoVieira") || "[]"
+        );
+
+
+        function formatarPreco(valor) {
+
+            return valor.toLocaleString("pt-BR", {
+                style: "currency",
+                currency: "BRL"
+            });
+
+        }
+
+
+        function selecionarTamanho(elemento) {
+
+            const grupo = elemento.parentElement;
+
+            grupo.querySelectorAll("span").forEach(function(tamanho) {
+                tamanho.classList.remove("selecionado");
+            });
+
+            elemento.classList.add("selecionado");
+
+        }
+
+
+        function adicionarCarrinho(botao) {
+
+            const produto = botao.closest(".produto");
+
+            const tamanhoSelecionado =
+                produto.querySelector(".tamanhos span.selecionado");
+
+            if (!tamanhoSelecionado) {
+
+                alert("Selecione um tamanho antes de adicionar o produto ao carrinho.");
+                return;
+
+            }
+
+            const nome =
+                produto.querySelector("h3").textContent.trim();
+
+            const precoTexto =
+                produto.querySelector(".preco").textContent
+                    .replace("R$", "")
+                    .replace(/\./g, "")
+                    .replace(",", ".")
+                    .trim();
+
+            const preco = Number(precoTexto);
+
+            const imagem =
+                produto.querySelector("img").getAttribute("src");
+
+            const tamanho =
+                tamanhoSelecionado.textContent.trim();
+
+            const existente = carrinho.find(function(item) {
+
+                return
+                    item.nome === nome &&
+                    item.tamanho === tamanho;
+
+            });
+
+            if (existente) {
+                existente.quantidade++;
+            } else {
+                carrinho.push({
+                    nome: nome,
+                    preco: preco,
+                    tamanho: tamanho,
+                    imagem: imagem,
+                    quantidade: 1
+                });
+            }
+
+            salvarCarrinho();
+            renderizarCarrinho();
+
+            abrirCarrinho();
+
+        }
+
+
+        function alterarQuantidade(indice, delta) {
+
+            if (!carrinho[indice]) return;
+
+            carrinho[indice].quantidade += delta;
+
+            if (carrinho[indice].quantidade <= 0) {
+                carrinho.splice(indice, 1);
+            }
+
+            salvarCarrinho();
+            renderizarCarrinho();
+
+        }
+
+
+        function removerItem(indice) {
+
+            carrinho.splice(indice, 1);
+
+            salvarCarrinho();
+            renderizarCarrinho();
+
+        }
+
+
+        function salvarCarrinho() {
+
+            localStorage.setItem(
+                "carrinhoVieira",
+                JSON.stringify(carrinho)
+            );
+
+        }
+
+
+        function renderizarCarrinho() {
+
+            const container =
+                document.getElementById("itensCarrinho");
+
+            const vazio =
+                document.getElementById("carrinhoVazio");
+
+            const contador =
+                document.getElementById("contadorCarrinho");
+
+            const totalElemento =
+                document.getElementById("totalCarrinho");
+
+            container.innerHTML = "";
+
+            let totalQuantidade = 0;
+            let total = 0;
+
+            carrinho.forEach(function(item, indice) {
+
+                totalQuantidade += item.quantidade;
+                total += item.preco * item.quantidade;
+
+                const itemHTML =
+                    document.createElement("div");
+
+                itemHTML.className = "carrinho-item";
+
+                itemHTML.innerHTML = `
+                    <img
+                        src="${item.imagem}"
+                        alt="${item.nome}"
+                    >
+
+                    <div class="item-info">
+                        <h4>${item.nome}</h4>
+                        <small>Tamanho: ${item.tamanho}</small>
+                        <div class="item-preco">
+                            ${formatarPreco(item.preco)}
+                        </div>
+
+                        <div class="quantidade-controle">
+                            <button
+                                onclick="alterarQuantidade(${indice}, -1)"
+                            >−</button>
+
+                            <span>${item.quantidade}</span>
+
+                            <button
+                                onclick="alterarQuantidade(${indice}, 1)"
+                            >+</button>
+                        </div>
+                    </div>
+
+                    <button
+                        class="remover-item"
+                        onclick="removerItem(${indice})"
+                        title="Remover produto"
+                        aria-label="Remover ${item.nome}"
+                    >
+                        ×
+                    </button>
+                `;
+
+                container.appendChild(itemHTML);
+
+            });
+
+            vazio.style.display =
+                carrinho.length ? "none" : "block";
+
+            contador.textContent = totalQuantidade;
+
+            totalElemento.textContent =
+                formatarPreco(total);
+
+        }
+
+
+        function abrirCarrinho() {
+
+            renderizarCarrinho();
+
+            document
+                .getElementById("carrinho")
+                .classList
+                .add("aberto");
+
+            document
+                .getElementById("fundoCarrinho")
+                .classList
+                .add("ativo");
+
+        }
+
+
+        function fecharCarrinho() {
+
+            document
+                .getElementById("carrinho")
+                .classList
+                .remove("aberto");
+
+            document
+                .getElementById("fundoCarrinho")
+                .classList
+                .remove("ativo");
+
+        }
+
+
+        function finalizarCompra() {
+
+            if (carrinho.length === 0) {
+
+                alert("Seu carrinho está vazio.");
+                return;
+
+            }
+
+            const total = carrinho.reduce(function(soma, item) {
+                return soma + (item.preco * item.quantidade);
+            }, 0);
+
+            alert(
+                "Pedido preparado com sucesso!\n\n" +
+                "Total: " + formatarPreco(total) + "\n\n" +
+                "O próximo passo é conectar esta etapa ao checkout/pagamento."
+            );
+
+        }
+
+
+        document.querySelectorAll(".tamanhos span").forEach(function(tamanho) {
+
+            tamanho.addEventListener("click", function() {
+                selecionarTamanho(this);
+            });
+
+        });
+
+
+        renderizarCarrinho();
+
+
+        /* =================================
+           FILTRO DOS PRODUTOS
+        ================================= */
+
+        const filtro =
+            document.getElementById(
+                "filtro"
+            );
+
+
+        const produtos =
+            document.querySelectorAll(
+                ".produto"
+            );
+
+
+        filtro.addEventListener(
+            "change",
+            function() {
+
+
+                const categoria =
+                    this.value;
+
+
+                produtos.forEach(
+                    function(produto) {
+
+
+                        if (
+                            categoria ===
+                            "todos"
+                            ||
+                            produto.dataset
+                                .categoria ===
+                            categoria
+                        ) {
+
+                            produto.style.display =
+                                "block";
+
+                        }
+
+                        else {
+
+                            produto.style.display =
+                                "none";
+
+                        }
+
+                    }
+                );
+
+            }
+        );
+
+    </script>
+
+
+</body>
+
+</html>
